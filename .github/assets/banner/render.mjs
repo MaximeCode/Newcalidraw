@@ -3,7 +3,7 @@
 // The editor in it is a screenshot of the app with scene.excalidraw open and two collaborators in the room.
 // To retake it, when the UI or the scene changes, start the app (yarn start) and pass --editor:
 //   node .github/assets/banner/render.mjs --editor
-// The app is expected at http://localhost:3001; set EXCALIDRAW_APP_URL if yours runs elsewhere.
+// The app is expected at http://localhost:3002; set EXCALIDRAW_APP_URL if yours runs elsewhere.
 // Needs Playwright's Chromium (npx playwright install chromium).
 // Run with: node .github/assets/banner/render.mjs
 import { readFile } from "node:fs/promises";
@@ -15,7 +15,7 @@ const themes = ["light", "dark"];
 const browser = await chromium.launch();
 
 if (process.argv.includes("--editor")) {
-  const appUrl = process.env.EXCALIDRAW_APP_URL ?? "http://localhost:3001";
+  const appUrl = process.env.EXCALIDRAW_APP_URL ?? "http://localhost:3002";
   const { elements } = JSON.parse(
     await readFile(new URL("scene.excalidraw", here), "utf8"),
   );
